@@ -1,0 +1,75 @@
+@prefix : <http://example.org/aristotle-logical-concepts#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+#################################################################
+#    Terms (Subject/Predicate & Extreme/MiddleTerm)
+#################################################################
+
+# Middle Term: "Man" (Predicate of Premise 2, Subject of Premise 1)
+:Term_Man rdf:type :MiddleTerm , :Subject , :Predicate ;
+    :textOfTerm "man"^^xsd:string ;
+    :universal "true"^^xsd:boolean .
+
+# Major Extreme: "Mortal" (Predicate of Premise 1 and Conclusion)
+:Term_Mortal rdf:type :Extreme , :Predicate ;
+    :textOfTerm "mortal"^^xsd:string ;
+    :universal "true"^^xsd:boolean .
+
+# Minor Extreme: "Socrates" (Subject of Premise 2 and Conclusion - singular/non-universal)
+:Term_Socrates rdf:type :Extreme , :Subject ;
+    :textOfTerm "Socrates"^^xsd:string ;
+    :universal "false"^^xsd:boolean .
+
+#################################################################
+#    Assertions (Premises & Conclusion - all Affirmations)
+#################################################################
+
+# Premise 1 (Major): "All men are mortal."
+:Premise_AllMenAreMortal rdf:type :Premise , :Affirmation ;
+    :textOfAssertion "All men are mortal."^^xsd:string ;
+    :premiseHasExtreme :Term_Mortal , :Term_Socrates ;
+    :premiseHasMiddleTerm :Term_Man ;
+    :premiseHasMood :Mood_Barbara ;
+    :deduction :Conclusion_SocratesIsMortal .
+
+# Premise 2 (Minor): "Socrates is a man."
+:Premise_SocratesIsAMan rdf:type :Premise , :Affirmation ;
+    :textOfAssertion "Socrates is a man."^^xsd:string ;
+    :premiseHasExtreme :Term_Mortal , :Term_Socrates ;
+    :premiseHasMiddleTerm :Term_Man ;
+    :premiseHasMood :Mood_Barbara ;
+    :deduction :Conclusion_SocratesIsMortal .
+
+# Conclusion: "Socrates is mortal."
+:Conclusion_SocratesIsMortal rdf:type :Conclusion , :Affirmation ;
+    :textOfAssertion "Socrates is mortal."^^xsd:string .
+
+# Component relationships linking Subjects and Predicates to Assertions
+:Term_Man :subjectComponentOfAssertion :Premise_AllMenAreMortal ;
+    :predicateComponentOfAssertion :Premise_SocratesIsAMan .
+
+:Term_Mortal :predicateComponentOfAssertion :Premise_AllMenAreMortal , :Conclusion_SocratesIsMortal .
+
+:Term_Socrates :subjectComponentOfAssertion :Premise_SocratesIsAMan , :Conclusion_SocratesIsMortal .
+
+#################################################################
+#    Relators, Mode & Proof
+#################################################################
+
+# Figure (First Figure: M-P, S-M |- S-P)
+:Figure_First rdf:type :Figure ;
+    :figureMediatesExtreme :Term_Mortal , :Term_Socrates ;
+    :figureMediatesMiddleTerm :Term_Man .
+
+# Syllogism
+:Syllogism_SocratesMortal rdf:type :Syllogism ;
+    :syllogismMediatesPremise :Premise_AllMenAreMortal , :Premise_SocratesIsAMan ;
+    :syllogismMediatesConclusion :Conclusion_SocratesIsMortal .
+
+# Mood (Barbara - AAA-1) & Proof
+:Mood_Barbara rdf:type :Mood ;
+    :characterizesSyllogism :Syllogism_SocratesMortal ;
+    :moodHasProof :Proof_BarbaraDeduction .
+
+:Proof_BarbaraDeduction rdf:type :Proof .

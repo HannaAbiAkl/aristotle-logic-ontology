@@ -1,0 +1,341 @@
+@prefix : <http://example.org/ontology/aristotle-logic#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@base <http://example.org/ontology/aristotle-logic> .
+
+<http://example.org/ontology/aristotle-logic> rdf:type owl:Ontology ;
+    rdfs:label "Aristotle Logical Concepts Ontology"@en ;
+    rdfs:comment "Pure OWL 2 representation of the conceptual model 'Aristotle Logical Concepts' by A.L. Komáromi, rooted at owl:Thing."@en .
+
+#################################################################
+#    Classes (Rooted at owl:Thing)
+#################################################################
+
+### Top-Level Classes
+
+:Proof rdf:type owl:Class ;
+    rdfs:subClassOf owl:Thing ;
+    rdfs:label "Proof"@en .
+
+:Assertion rdf:type owl:Class ;
+    rdfs:subClassOf owl:Thing ,
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :hasComponentSubject ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+          owl:onClass :Subject
+        ] ,
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :hasEssentialPredicate ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+          owl:onClass :Predicate
+        ] ;
+    rdfs:label "Assertion"@en .
+
+:Term rdf:type owl:Class ;
+    rdfs:subClassOf owl:Thing ;
+    rdfs:label "Term"@en .
+
+:Mood rdf:type owl:Class ;
+    rdfs:subClassOf owl:Thing ,
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :moodHasProof ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+          owl:onClass :Proof
+        ] ,
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :characterizesSyllogism ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+          owl:onClass :Syllogism
+        ] ;
+    rdfs:label "Mood"@en .
+
+:Syllogism rdf:type owl:Class ;
+    rdfs:subClassOf owl:Thing ,
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :mediatesPremise ;
+          owl:qualifiedCardinality "2"^^xsd:nonNegativeInteger ;
+          owl:onClass :Premise
+        ] ,
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :mediatesConclusion ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+          owl:onClass :Conclusion
+        ] ;
+    rdfs:label "Syllogism"@en .
+
+:Figure rdf:type owl:Class ;
+    rdfs:subClassOf owl:Thing ,
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :figureHasMood ;
+          owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+          owl:onClass :Mood
+        ] ,
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :mediatesExtreme ;
+          owl:qualifiedCardinality "2"^^xsd:nonNegativeInteger ;
+          owl:onClass :Extreme
+        ] ,
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :mediatesMiddleTerm ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+          owl:onClass :MiddleTerm
+        ] ;
+    rdfs:label "Figure"@en .
+
+### Subclasses of Assertion
+
+:Affirmation rdf:type owl:Class ;
+    rdfs:subClassOf :Assertion ;
+    rdfs:label "Affirmation"@en .
+
+:Denial rdf:type owl:Class ;
+    rdfs:subClassOf :Assertion ;
+    rdfs:label "Denial"@en .
+
+:Premise rdf:type owl:Class ;
+    rdfs:subClassOf :Assertion ,
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :premiseHasExtreme ;
+          owl:qualifiedCardinality "2"^^xsd:nonNegativeInteger ;
+          owl:onClass :Extreme
+        ] ,
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :premiseHasMiddleTerm ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+          owl:onClass :MiddleTerm
+        ] ,
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :deduction ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+          owl:onClass :Conclusion
+        ] ;
+    rdfs:label "Premise"@en .
+
+:Conclusion rdf:type owl:Class ;
+    rdfs:subClassOf :Assertion ;
+    rdfs:label "Conclusion"@en .
+
+### Subclasses of Term
+
+:Subject rdf:type owl:Class ;
+    rdfs:subClassOf :Term ;
+    rdfs:label "Subject"@en .
+
+:Predicate rdf:type owl:Class ;
+    rdfs:subClassOf :Term ,
+        [ rdf:type owl:Restriction ;
+          owl:onProperty :universal ;
+          owl:hasValue "true"^^xsd:boolean
+        ] ;
+    rdfs:label "Predicate"@en .
+
+:Extreme rdf:type owl:Class ;
+    rdfs:subClassOf :Term ;
+    rdfs:label "Extreme"@en .
+
+:MiddleTerm rdf:type owl:Class ;
+    rdfs:subClassOf :Term ;
+    rdfs:label "MiddleTerm"@en .
+
+#################################################################
+#    Generalization Sets (Disjoint & Complete)
+#################################################################
+
+### Assertion -> Affirmation, Denial {disjoint, complete}
+
+[] rdf:type owl:AllDisjointClasses ;
+    owl:members ( :Affirmation :Denial ) .
+
+:Assertion owl:equivalentClass [
+    rdf:type owl:Class ;
+    owl:unionOf ( :Affirmation :Denial )
+] .
+
+### Term -> Subject, Predicate {disjoint, complete}
+
+[] rdf:type owl:AllDisjointClasses ;
+    owl:members ( :Subject :Predicate ) .
+
+:Term owl:equivalentClass [
+    rdf:type owl:Class ;
+    owl:unionOf ( :Subject :Predicate )
+] .
+
+### Term -> Extreme, MiddleTerm {disjoint, complete}
+
+[] rdf:type owl:AllDisjointClasses ;
+    owl:members ( :Extreme :MiddleTerm ) .
+
+:Term owl:equivalentClass [
+    rdf:type owl:Class ;
+    owl:unionOf ( :Extreme :MiddleTerm )
+] .
+
+#################################################################
+#    Object Properties
+#################################################################
+
+### Characterization (Mood -> Syllogism)
+
+:characterizesSyllogism rdf:type owl:ObjectProperty ;
+    rdfs:domain :Mood ;
+    rdfs:range :Syllogism ;
+    rdfs:label "characterizesSyllogism"@en .
+
+### Mediation Properties (Syllogism)
+
+:mediatesPremise rdf:type owl:ObjectProperty ;
+    rdfs:domain :Syllogism ;
+    rdfs:range :Premise ;
+    rdfs:label "mediatesPremise"@en .
+
+:mediatesConclusion rdf:type owl:ObjectProperty ;
+    rdfs:domain :Syllogism ;
+    rdfs:range :Conclusion ;
+    rdfs:label "mediatesConclusion"@en .
+
+### Mediation Properties (Figure)
+
+:mediatesExtreme rdf:type owl:ObjectProperty ;
+    rdfs:domain :Figure ;
+    rdfs:range :Extreme ;
+    rdfs:label "mediatesExtreme"@en .
+
+:mediatesMiddleTerm rdf:type owl:ObjectProperty ;
+    rdfs:domain :Figure ;
+    rdfs:range :MiddleTerm ;
+    rdfs:label "mediatesMiddleTerm"@en .
+
+### Material Relation (Deduction: Premise -> Conclusion)
+
+:deduction rdf:type owl:ObjectProperty ;
+    rdfs:domain :Premise ;
+    rdfs:range :Conclusion ;
+    rdfs:label "Deduction"@en .
+
+### Part-Whole / Meronymic Relations (Assertion -> Subject, Predicate)
+
+:hasComponentSubject rdf:type owl:ObjectProperty ;
+    owl:inverseOf :isSubjectComponentOf ;
+    rdfs:domain :Assertion ;
+    rdfs:range :Subject ;
+    rdfs:label "hasComponentSubject"@en .
+
+:isSubjectComponentOf rdf:type owl:ObjectProperty ;
+    rdfs:domain :Subject ;
+    rdfs:range :Assertion ;
+    rdfs:label "isSubjectComponentOf"@en .
+
+:hasEssentialPredicate rdf:type owl:ObjectProperty ;
+    owl:inverseOf :isEssentialPredicateOf ;
+    rdfs:domain :Assertion ;
+    rdfs:range :Predicate ;
+    rdfs:comment "Marked as {essential} in the diagram."@en ;
+    rdfs:label "hasEssentialPredicate"@en .
+
+:isEssentialPredicateOf rdf:type owl:ObjectProperty ;
+    rdfs:domain :Predicate ;
+    rdfs:range :Assertion ;
+    rdfs:label "isEssentialPredicateOf"@en .
+
+### General Associations ("has")
+
+:moodHasProof rdf:type owl:ObjectProperty ;
+    rdfs:domain :Mood ;
+    rdfs:range :Proof ;
+    rdfs:label "has (Mood to Proof)"@en .
+
+:figureHasMood rdf:type owl:ObjectProperty ;
+    rdfs:domain :Figure ;
+    rdfs:range :Mood ;
+    rdfs:label "has (Figure to Mood)"@en .
+
+:premiseHasExtreme rdf:type owl:ObjectProperty ;
+    rdfs:domain :Premise ;
+    rdfs:range :Extreme ;
+    rdfs:label "has (Premise to Extreme)"@en .
+
+:premiseHasMiddleTerm rdf:type owl:ObjectProperty ;
+    rdfs:domain :Premise ;
+    rdfs:range :MiddleTerm ;
+    rdfs:label "has (Premise to MiddleTerm)"@en .
+
+#################################################################
+#    Data Properties
+#################################################################
+
+:textOfAssertion rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Assertion ;
+    rdfs:range xsd:string ;
+    rdfs:comment "Derived attribute (/textOfAssertion) in the model."@en ;
+    rdfs:label "textOfAssertion"@en .
+
+:textOfTerm rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Term ;
+    rdfs:range xsd:string ;
+    rdfs:label "textOfTerm"@en .
+
+:universal rdf:type owl:DatatypeProperty ;
+    rdfs:domain [
+        rdf:type owl:Class ;
+        owl:unionOf ( :Subject :Predicate )
+    ] ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "universal"@en .
+
+#################################################################
+#    Inverse Cardinality Constraints (General Class Axioms)
+#################################################################
+
+# Each Conclusion is deduced from exactly 2 Premises
+:Conclusion rdfs:subClassOf [
+    rdf:type owl:Restriction ;
+    owl:onProperty [ owl:inverseOf :deduction ] ;
+    owl:qualifiedCardinality "2"^^xsd:nonNegativeInteger ;
+    owl:onClass :Premise
+] .
+
+# Each Premise is mediated by 1 Syllogism
+:Premise rdfs:subClassOf [
+    rdf:type owl:Restriction ;
+    owl:onProperty [ owl:inverseOf :mediatesPremise ] ;
+    owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+    owl:onClass :Syllogism
+] .
+
+# Each Conclusion is mediated by 1 Syllogism
+:Conclusion rdfs:subClassOf [
+    rdf:type owl:Restriction ;
+    owl:onProperty [ owl:inverseOf :mediatesConclusion ] ;
+    owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+    owl:onClass :Syllogism
+] .
+
+# Each Extreme is mediated by 1 Figure and belongs to 1 Premise
+:Extreme rdfs:subClassOf [
+    rdf:type owl:Restriction ;
+    owl:onProperty [ owl:inverseOf :mediatesExtreme ] ;
+    owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+    owl:onClass :Figure
+] , [
+    rdf:type owl:Restriction ;
+    owl:onProperty [ owl:inverseOf :premiseHasExtreme ] ;
+    owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+    owl:onClass :Premise
+] .
+
+# Each MiddleTerm is mediated by 1 Figure and belongs to 1 Premise
+:MiddleTerm rdfs:subClassOf [
+    rdf:type owl:Restriction ;
+    owl:onProperty [ owl:inverseOf :mediatesMiddleTerm ] ;
+    owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+    owl:onClass :Figure
+] , [
+    rdf:type owl:Restriction ;
+    owl:onProperty [ owl:inverseOf :premiseHasMiddleTerm ] ;
+    owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+    owl:onClass :Premise
+] .
