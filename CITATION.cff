@@ -1,0 +1,24 @@
+# This CITATION.cff file was generated with cffinit.
+# Visit https://bit.ly/cffinit to generate yours today!
+
+cff-version: 1.2.0
+title: Aristotle Logic Ontology
+message: >-
+  If you use this dataset, please cite it using the metadata
+  from this file.
+type: dataset
+authors:
+  - given-names: Hanna
+    family-names: Abi Akl
+    email: hanna.abi-akl@inria.fr
+    affiliation: 'Inria, Univ. Côte d''Azur, CNRS, I3S, France'
+    orcid: 'https://orcid.org/0000-0001-9829-7401'
+repository-artifact: 'https://github.com/HannaAbiAkl/aristotle-logic-ontology'
+abstract: OWL 2 implementation of Aristotle's Logic Ontology.
+keywords:
+  - philosophy
+  - logic
+  - ontology
+  - semantic web
+license: MIT
+date-released: '2026-12-07'
