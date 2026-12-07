@@ -16,7 +16,9 @@ The ontology is built from the following architectural diagram [[2]](#ref-2)
 ## Artefacts
 - `ontology.ttl` is the full ontology representing classes and properties.
 - `dataset_example.ttl` is an example of Syllogism instance and a guideline to initialize data for ontology-based reasoning and grounding.
+- `docs` contains the ontology documentation generated with LODE [[3]](#ref-3)
 
 ## References
 1. <span id=ref-1>ontouml-models/models/aristotle-ontology2019/ontology.ttl at master · OntoUML/ontouml-models. (n.d.). GitHub. https://github.com/OntoUML/ontouml-models/blob/master/models/aristotle-ontology2019/ontology.ttl</span>
 2. <span id=ref-2>Komáromi, A. L. (2021, December 17). [1.3.9] Ontological Structure of Aristotelian Logic. Philosophy Models. https://philosophy-models.blog/2019/01/28/ontological-structure-of-aristotelian-logic/</span>
+3. <span id=ref-3>LODE 2.0. (n.d.). https://lode.opencitations.net/</span>
