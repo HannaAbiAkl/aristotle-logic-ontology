@@ -11,7 +11,7 @@ The ontology is a reconstruction of the OntoUML design [[1]](#ref-1) preserving 
 
 ## Architecture
 The ontology is built from the following architectural diagram [[2]](#ref-2)
-![alt text for screen readers](https://raw.githubusercontent.com/hannaabiakl/aristotle-logic/main/ontology-diagram.png "Diagram")
+![alt text for screen readers](https://github.com/HannaAbiAkl/aristotle-logic-ontology/blob/main/ontology_diagram.png "Diagram")
 
 ## Artefacts
 - `ontology.ttl` is the full ontology representing classes and properties.
