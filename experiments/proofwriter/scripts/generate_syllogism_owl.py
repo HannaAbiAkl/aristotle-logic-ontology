@@ -76,7 +76,7 @@ def generate_syllogism_owl(row):
     ex_id = row['id'] if ('id' in row and pd.notna(row['id'])) else row.name
     prefix_id = f"ex{ex_id}"
     
-    raw_premises = str(row['theory']) if pd.notna(row['theory']) else ""
+    raw_premises = str(row['context']) if pd.notna(row['context']) else ""
     premise_lines = [p.strip() for p in re.split(r'[\r\n]+', raw_premises) if p.strip()]
     conclusion_text = str(row['question']).strip() if pd.notna(row['question']) else ""
     
